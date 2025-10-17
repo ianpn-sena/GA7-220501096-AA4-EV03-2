@@ -9,12 +9,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 @RestController
 @RequestMapping("/")
 public class Controller {
-    @GetMapping("setup")
-    public ResponseEntity<String> setup() {
-        System.out.println("OK!");
-        return ResponseEntity.ok().build();
-    }
-
     @GetMapping
     public ResponseEntity<String> root() {
         System.out.println("OK!");

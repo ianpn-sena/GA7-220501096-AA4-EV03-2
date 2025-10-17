@@ -74,9 +74,13 @@ public class User {
         this.password = password;
     }
 
-    public User(Document document, Contact contact) {
+    public User(Document document, Contact contact, String email, String names, String surname, String password) {
         this.document = document;
         this.contact = contact;
+        this.email = email;
+        this.names = names;
+        this.surname = surname;
+        this.password = password;
     }
 
     public Long getId() {

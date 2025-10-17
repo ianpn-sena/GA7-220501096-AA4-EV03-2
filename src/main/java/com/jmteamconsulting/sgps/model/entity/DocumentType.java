@@ -27,16 +27,16 @@ public class DocumentType {
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     Country country;
 
-    @Column(name = "number", unique = true, nullable = false)
-    String number;
+    @Column(name = "name", unique = true, nullable = false)
+    String name;
 
     public DocumentType () {
 
     }
 
-    public DocumentType(Country country, String number) {
+    public DocumentType(Country country, String name) {
         this.country = country;
-        this.number = number;
+        this.name = name;
     }
 
     public Long getId() {
@@ -51,8 +51,8 @@ public class DocumentType {
         return documents;
     }
 
-    public String getNumber() {
-        return number;
+    public String getName() {
+        return name;
     }
 
     public Country getCountry() {
@@ -63,7 +63,7 @@ public class DocumentType {
         this.country = country;
     }
 
-    public void setNumber(String number) {
-        this.number = number;
+    public void setName(String name) {
+        this.name = name;
     }
 }
