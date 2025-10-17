@@ -13,6 +13,7 @@ import com.jmteamconsulting.sgps.service.UserService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 
+import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -53,7 +54,11 @@ public class SessionController {
     }
 
     @GetMapping(path = "user/{id}")
-    public User getUserById(@PathVariable(name = "id") Long id) {
-        return userService.findById(id).orElse(null);
+    public ResponseEntity<User> getUserById(@CookieValue(value = "SGPS_SESSION_TOKEN", required = false) String token, @PathVariable(name = "id") Long id) {
+        if (token == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        return ResponseEntity.ok(userService.findById(id).orElse(null));
     }
 }
