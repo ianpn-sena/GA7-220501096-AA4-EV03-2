@@ -2,6 +2,10 @@ package com.jmteamconsulting.sgps.model.entity;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,6 +19,7 @@ import jakarta.persistence.Table;
 
 @Entity(name = "DocumentType")
 @Table(name = "document_types")
+@JsonIgnoreProperties({"hibernateLazyInitializer"})
 public class DocumentType {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
@@ -22,9 +27,11 @@ public class DocumentType {
     Long id;
 
     @OneToMany(mappedBy = "documentType", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
     List<Document> documents;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JsonManagedReference
     Country country;
 
     @Column(name = "name", unique = true, nullable = false)

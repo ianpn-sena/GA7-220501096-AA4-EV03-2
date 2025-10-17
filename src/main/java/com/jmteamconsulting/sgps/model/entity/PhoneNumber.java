@@ -1,5 +1,8 @@
 package com.jmteamconsulting.sgps.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -18,9 +21,11 @@ public class PhoneNumber {
     Long id;
     
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JsonManagedReference
     Country country;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JsonBackReference
     Contact contact;
 
     @Column(nullable = false)

@@ -2,6 +2,10 @@ package com.jmteamconsulting.sgps.model.entity;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,6 +19,7 @@ import jakarta.persistence.Table;
 
 @Entity(name = "City")
 @Table(name = "cities")
+@JsonIgnoreProperties({"hibernateLazyInitializer"})
 public class City {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
@@ -22,9 +27,11 @@ public class City {
     Long id;
 
     @OneToMany(mappedBy = "city", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
     List<Contact> contacts;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JsonManagedReference
     Department department;
 
     public List<Contact> getContacts() {

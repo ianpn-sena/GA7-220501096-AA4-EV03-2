@@ -2,6 +2,9 @@ package com.jmteamconsulting.sgps.model.entity;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -13,31 +16,27 @@ import jakarta.persistence.Table;
 
 @Entity(name = "Country")
 @Table(name = "countries")
+@JsonIgnoreProperties({"hibernateLazyInitializer"})
 public class Country {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     @Column(name = "id")
     Long id;
 
-    public List<Contact> getContacts() {
-        return contacts;
-    }
-
-    public Country(String countryCode, String areaCode) {
-        this.countryCode = countryCode;
-        this.areaCode = areaCode;
-    }
-
     @OneToMany(mappedBy = "country", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
     List<Department> departments;
 
     @OneToMany(mappedBy = "country", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
     List<PhoneNumber> phoneNumbers;
 
     @OneToMany(mappedBy = "country", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
     List<DocumentType> documentTypes;
 
     @OneToMany(mappedBy = "country", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
     List<Contact> contacts;
 
     @Column(name = "country_code", nullable = false)
@@ -48,6 +47,11 @@ public class Country {
 
     public Country() {
         
+    }
+
+    public Country(String countryCode, String areaCode) {
+        this.countryCode = countryCode;
+        this.areaCode = areaCode;
     }
 
     public Long getId() {
@@ -84,5 +88,9 @@ public class Country {
 
     public List<DocumentType> getDocumentTypes() {
         return documentTypes;
+    }
+
+    public List<Contact> getContacts() {
+        return contacts;
     }
 }

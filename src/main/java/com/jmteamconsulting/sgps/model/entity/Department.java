@@ -2,6 +2,10 @@ package com.jmteamconsulting.sgps.model.entity;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,26 +19,30 @@ import jakarta.persistence.Table;
 
 @Entity(name = "Department")
 @Table(name = "departments")
+@JsonIgnoreProperties({"hibernateLazyInitializer"})
 public class Department {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     @Column(name = "id")
     Long id;
 
+    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
+    List<City> cities;
+
+    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
+    List<Contact> contacts;
+
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JsonManagedReference
+    Country country;
+
     @Column(name = "code", nullable = false)
     String code;
 
     @Column(name = "name", nullable = false)
     String name;
-
-    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, orphanRemoval = true)
-    List<City> cities;
-
-    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, orphanRemoval = true)
-    List<Contact> contacts;
-
-    @ManyToOne(optional = false, fetch = FetchType.LAZY)
-    Country country;
 
     public Department() {
 

@@ -2,6 +2,9 @@ package com.jmteamconsulting.sgps.model.entity;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,18 +26,23 @@ public class Contact {
     Long id;
 
     @OneToOne(optional = false, mappedBy = "contact", fetch = FetchType.LAZY)
+    @JsonBackReference
     User user;
 
     @OneToMany(mappedBy = "contact", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
     List<PhoneNumber> phoneNumbers;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JsonManagedReference
     Country country;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JsonManagedReference
     Department department;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JsonManagedReference
     City city;
 
     public List<PhoneNumber> getPhoneNumbers() {

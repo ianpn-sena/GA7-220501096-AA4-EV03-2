@@ -1,5 +1,8 @@
 package com.jmteamconsulting.sgps.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,10 +23,12 @@ public class User {
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "document_id", referencedColumnName = "id")
+    @JsonManagedReference
     private Document document;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "contact_id", referencedColumnName = "id")
+    @JsonManagedReference
     Contact contact;
 
     @Column(unique = true, nullable = false)
@@ -36,6 +41,7 @@ public class User {
     String surname;
 
     @Column(nullable = false)
+    @JsonIgnore
     String password;
 
     public User() {

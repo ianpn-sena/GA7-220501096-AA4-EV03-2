@@ -1,5 +1,8 @@
 package com.jmteamconsulting.sgps.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -19,9 +22,11 @@ public class Document {
     Long id;
 
     @OneToOne(optional = false, mappedBy = "document", fetch = FetchType.LAZY)
+    @JsonBackReference
     User user;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JsonManagedReference
     DocumentType documentType;
 
     @Column(name = "number", unique = true, nullable = false)

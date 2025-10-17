@@ -7,12 +7,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jmteamconsulting.sgps.model.entity.User;
 import com.jmteamconsulting.sgps.service.UserService;
 
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @RestController
@@ -48,5 +50,10 @@ public class SessionController {
         response.addCookie(cookie);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping(path = "user/{id}")
+    public User getUserById(@PathVariable(name = "id") Long id) {
+        return userService.findById(id).orElse(null);
     }
 }
