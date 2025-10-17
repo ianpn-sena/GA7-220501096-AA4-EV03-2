@@ -32,12 +32,22 @@ public class SessionController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        Cookie cookie = new Cookie("SGPS_SESSION_TOKEN", token);
-        cookie.setMaxAge(3600); // Una hora en segundos
-        //cookie.setSecure(true);
-        //cookie.setHttpOnly(true);
-        cookie.setPath("/");
-        response.addCookie(cookie);
+        Long userId = userService.findByEmail(email).get().getId();
+
+        Cookie tokenCookie = new Cookie("SGPS_SESSION_TOKEN", token);
+        tokenCookie.setMaxAge(3600); // Una hora en segundos
+        //tokenCookie.setSecure(true);
+        //tokenCookie.setHttpOnly(true);
+        tokenCookie.setPath("/");
+
+        Cookie userIdCookie = new Cookie("SGPS_SESSION_USER", String.valueOf(userId));
+        userIdCookie.setMaxAge(3600); // Una hora en segundos
+        //userIdCookie.setSecure(true);
+        //userIdCookie.setHttpOnly(true);
+        userIdCookie.setPath("/");
+
+        response.addCookie(tokenCookie);
+        response.addCookie(userIdCookie);
 
         return ResponseEntity.noContent().build();
     }
@@ -45,10 +55,16 @@ public class SessionController {
     @GetMapping(path = "logout")
     @PostMapping(path = "logout")
     public ResponseEntity<String> logout(HttpServletResponse response) {
-        Cookie cookie = new Cookie("SGPS_SESSION_TOKEN", "");
-        cookie.setMaxAge(0);
-        cookie.setPath("/");
-        response.addCookie(cookie);
+        Cookie tokenCookie = new Cookie("SGPS_SESSION_TOKEN", "");
+        tokenCookie.setMaxAge(0);
+        tokenCookie.setPath("/");
+
+        Cookie userIdCookie = new Cookie("SGPS_SESSION_USER", "");
+        userIdCookie.setMaxAge(0);
+        userIdCookie.setPath("/");
+
+        response.addCookie(tokenCookie);
+        response.addCookie(userIdCookie);
 
         return ResponseEntity.noContent().build();
     }
