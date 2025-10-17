@@ -2,13 +2,15 @@ package com.jmteamconsulting.sgps.model.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
-@Entity
+@Entity(name = "Document")
 @Table(name = "documents")
 public class Document {
     @Id
@@ -16,14 +18,23 @@ public class Document {
     @Column(name = "id")
     Long id;
 
-    @OneToOne(mappedBy = "document")
+    @OneToOne(optional = false, mappedBy = "document", fetch = FetchType.LAZY)
     User user;
+
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    DocumentType documentType;
 
     @Column(name = "number", unique = true, nullable = false)
     String number;
 
     public Document () {
 
+    }
+
+    public Document(User user, DocumentType documentType, String number) {
+        this.user = user;
+        this.documentType = documentType;
+        this.number = number;
     }
 
     public Long getId() {
@@ -48,5 +59,13 @@ public class Document {
 
     public void setNumber(String number) {
         this.number = number;
+    }
+
+    public DocumentType getDocumentType() {
+        return documentType;
+    }
+
+    public void setDocumentType(DocumentType documentType) {
+        this.documentType = documentType;
     }
 }
