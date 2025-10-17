@@ -36,14 +36,14 @@ public class SessionController {
 
         Cookie tokenCookie = new Cookie("SGPS_SESSION_TOKEN", token);
         tokenCookie.setMaxAge(3600); // Una hora en segundos
-        //tokenCookie.setSecure(true);
-        //tokenCookie.setHttpOnly(true);
+        tokenCookie.setSecure(true);
+        tokenCookie.setHttpOnly(true);
         tokenCookie.setPath("/");
 
         Cookie userIdCookie = new Cookie("SGPS_SESSION_USER", String.valueOf(userId));
         userIdCookie.setMaxAge(3600); // Una hora en segundos
-        //userIdCookie.setSecure(true);
-        //userIdCookie.setHttpOnly(true);
+        userIdCookie.setSecure(true);
+        userIdCookie.setHttpOnly(true);
         userIdCookie.setPath("/");
 
         response.addCookie(tokenCookie);
