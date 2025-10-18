@@ -45,6 +45,23 @@ public class Contact {
     @JsonManagedReference
     City city;
 
+    @Column(name = "address_1", nullable = false)
+    String address1;
+
+    @Column(name = "address_2", nullable = true)
+    String address2;
+
+    @Column(name = "zip_code", nullable = true)
+    Integer zipCode;
+
+    public Integer getZipCode() {
+        return zipCode;
+    }
+
+    public void setZipCode(Integer zipCode) {
+        this.zipCode = zipCode;
+    }
+
     public List<PhoneNumber> getPhoneNumbers() {
         return phoneNumbers;
     }
@@ -105,19 +122,14 @@ public class Contact {
         this.address2 = address2;
     }
 
-    @Column(name = "address_1", nullable = false)
-    String address1;
-
-    @Column(name = "address_2", nullable = true)
-    String address2;
-
-    public Contact(User user, Country country, Department department, City city, String address1, String address2) {
+    public Contact(User user, Country country, Department department, City city, String address1, String address2, Integer zipCode) {
         this.user = user;
         this.country = country;
         this.department = department;
         this.city = city;
         this.address1 = address1;
         this.address2 = address2;
+        this.zipCode = zipCode;
     }
 
     public Contact() {

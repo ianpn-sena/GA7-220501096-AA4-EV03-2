@@ -13,7 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity(name = "PhoneNumber")
-@Table(name = "PhoneNumber")
+@Table(name = "phone_numbers")
 public class PhoneNumber {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
